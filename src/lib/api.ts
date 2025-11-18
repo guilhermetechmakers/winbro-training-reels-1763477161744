@@ -1,3 +1,13 @@
+// Checkout API types
+import type {
+  SubscriptionPlan,
+  PaymentMethod,
+  PromoCode,
+  InvoicePreview,
+  CheckoutInput,
+  CheckoutResponse,
+} from '@/types/api'
+
 // Simple fetch wrapper with error handling
 async function apiRequest<T>(
   endpoint: string,
@@ -56,4 +66,38 @@ export const api = {
     }),
   delete: (endpoint: string) => 
     apiRequest(endpoint, { method: 'DELETE' }),
+}
+
+// Checkout API functions
+export const checkoutApi = {
+  // Get available subscription plans
+  getPlans: () => api.get<SubscriptionPlan[]>('/checkout/plans'),
+  
+  // Get user's saved payment methods
+  getPaymentMethods: () => api.get<PaymentMethod[]>('/checkout/payment-methods'),
+  
+  // Validate promo code
+  validatePromoCode: (code: string, planId: string) =>
+    api.post<PromoCode>('/checkout/validate-promo', { code, plan_id: planId }),
+  
+  // Get invoice preview
+  getInvoicePreview: (planId: string, promoCode?: string) =>
+    api.post<InvoicePreview>('/checkout/invoice-preview', {
+      plan_id: planId,
+      promo_code: promoCode,
+    }),
+  
+  // Process checkout
+  processCheckout: (data: CheckoutInput) =>
+    api.post<CheckoutResponse>('/checkout/process', data),
+  
+  // Save payment method
+  savePaymentMethod: (paymentData: {
+    type: 'card'
+    card_number: string
+    expiry_month: number
+    expiry_year: number
+    cvv: string
+    name: string
+  }) => api.post<PaymentMethod>('/checkout/payment-methods', paymentData),
 };

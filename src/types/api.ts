@@ -95,3 +95,74 @@ export interface UpdatePermissionsInput {
     can_edit: boolean
   }>
 }
+
+// Checkout & Payment Types
+export interface SubscriptionPlan {
+  id: string
+  name: string
+  description: string
+  price: number
+  currency: string
+  billing_cycle: 'monthly' | 'yearly'
+  features: string[]
+  max_users?: number
+  max_storage_gb?: number
+  max_reels?: number
+}
+
+export interface BillingDetails {
+  company_name: string
+  billing_address: {
+    line1: string
+    line2?: string
+    city: string
+    state: string
+    postal_code: string
+    country: string
+  }
+  tax_id?: string
+}
+
+export interface PaymentMethod {
+  id: string
+  type: 'card' | 'bank_account'
+  last4?: string
+  brand?: string
+  expiry_month?: number
+  expiry_year?: number
+  is_default: boolean
+}
+
+export interface PromoCode {
+  code: string
+  discount_type: 'percentage' | 'fixed'
+  discount_value: number
+  valid: boolean
+  message?: string
+}
+
+export interface InvoicePreview {
+  subtotal: number
+  discount: number
+  tax: number
+  total: number
+  currency: string
+  billing_cycle: string
+  next_billing_date?: string
+}
+
+export interface CheckoutInput {
+  plan_id: string
+  billing_details: BillingDetails
+  payment_method_id?: string
+  promo_code?: string
+  terms_accepted: boolean
+}
+
+export interface CheckoutResponse {
+  subscription_id: string
+  invoice_id: string
+  invoice_url: string
+  success: boolean
+  message: string
+}

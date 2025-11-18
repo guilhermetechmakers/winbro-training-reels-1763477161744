@@ -16,6 +16,8 @@ import UploadReelPage from "@/pages/UploadReelPage"
 import EditReelPage from "@/pages/EditReelPage"
 import CourseBuilderPage from "@/pages/CourseBuilderPage"
 import QuizPage from "@/pages/QuizPage"
+import CheckoutPage from "@/pages/CheckoutPage"
+import CheckoutSuccessPage from "@/pages/CheckoutSuccessPage"
 import NotFoundPage from "@/pages/NotFoundPage"
 
 // React Query client with optimal defaults
@@ -47,6 +49,8 @@ function App() {
           <Route path="/reel/:id/edit" element={<EditReelPage />} />
           <Route path="/courses" element={<CourseBuilderPage />} />
           <Route path="/quiz/:id" element={<QuizPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/checkout/success" element={<CheckoutSuccessPage />} />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>
