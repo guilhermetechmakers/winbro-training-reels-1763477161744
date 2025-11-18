@@ -159,3 +159,44 @@ export interface Subscription {
   current_period_end: string
   cancel_at_period_end: boolean
 }
+
+export interface ReelVersion {
+  id: string
+  reel_id: string
+  version_number: number
+  metadata_snapshot: Partial<Reel>
+  created_at: string
+  created_by: string
+  change_note?: string
+}
+
+export interface ChangeHistory {
+  id: string
+  reel_id: string
+  field_name: string
+  old_value: string | null
+  new_value: string | null
+  changed_by: string
+  changed_at: string
+  change_note?: string
+}
+
+export interface ReprocessJob {
+  id: string
+  reel_id: string
+  status: 'pending' | 'processing' | 'completed' | 'failed'
+  output_formats: string[]
+  progress?: number
+  error_message?: string
+  created_at: string
+  completed_at?: string
+}
+
+export interface ReelPermission {
+  reel_id: string
+  user_id?: string
+  role?: string
+  can_view: boolean
+  can_edit: boolean
+  visibility: 'tenant' | 'public' | 'internal'
+}

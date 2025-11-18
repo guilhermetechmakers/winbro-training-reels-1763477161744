@@ -10,6 +10,8 @@ interface VideoPlayerProps {
   transcriptSegments?: TranscriptSegment[]
   onTimeUpdate?: (currentTime: number) => void
   onSegmentClick?: (segment: TranscriptSegment) => void
+  onSeek?: (time: number) => void
+  currentTime?: number
   className?: string
   autoPlay?: boolean
   controls?: boolean
@@ -21,6 +23,8 @@ export default function VideoPlayer({
   transcriptSegments,
   onTimeUpdate,
   onSegmentClick,
+  onSeek,
+  currentTime: externalCurrentTime,
   className,
   autoPlay = false,
   controls = true,
@@ -90,7 +94,19 @@ export default function VideoPlayer({
     const newTime = parseFloat(e.target.value)
     video.currentTime = newTime
     setCurrentTime(newTime)
+    onSeek?.(newTime)
   }
+
+  // Sync external currentTime if provided
+  useEffect(() => {
+    if (externalCurrentTime !== undefined && videoRef.current) {
+      const video = videoRef.current
+      if (Math.abs(video.currentTime - externalCurrentTime) > 0.5) {
+        video.currentTime = externalCurrentTime
+        setCurrentTime(externalCurrentTime)
+      }
+    }
+  }, [externalCurrentTime])
 
   const toggleMute = () => {
     const video = videoRef.current

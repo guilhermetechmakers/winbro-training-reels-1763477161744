@@ -59,4 +59,39 @@ export interface UpdateReelInput {
   tags?: string[]
   skill_level?: 'beginner' | 'intermediate' | 'advanced'
   status?: 'draft' | 'pending' | 'published' | 'archived'
+  change_note?: string
+}
+
+export interface UpdateTranscriptInput {
+  segments: TranscriptSegmentInput[]
+  change_note?: string
+}
+
+export interface TranscriptSegmentInput {
+  id?: string
+  start_time: number
+  end_time: number
+  text: string
+  words?: TranscriptWordInput[]
+}
+
+export interface TranscriptWordInput {
+  word: string
+  start_time: number
+  end_time: number
+  confidence?: number
+}
+
+export interface ReprocessVideoInput {
+  output_formats: string[]
+  quality_presets?: string[]
+}
+
+export interface UpdatePermissionsInput {
+  visibility: 'tenant' | 'public' | 'internal'
+  user_permissions?: Array<{
+    user_id: string
+    can_view: boolean
+    can_edit: boolean
+  }>
 }
